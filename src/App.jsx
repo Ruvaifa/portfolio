@@ -8,23 +8,60 @@ gsap.registerPlugin(ScrollTrigger)
 
 /* ─── DATA ──────────────────────────────────────────── */
 const EXPERIENCE = [
-  { id:'01', name:'CRUKX', sub1:'STARTUP', sub2:'LIVE IN PROD', href:'https://crukx.dev', style:{background:'var(--primary)',color:'var(--paper)',borderColor:'var(--primary)'} },
-  { id:'02', name:'PARKQ', sub1:'SDE INTERN', sub2:'GO BACKEND', href:'#' },
-  { id:'03', name:'UiT - NORWAY', sub1:'RESEARCH INTERN', sub2:'PUBLISHED', href:'https://doi.org/10.1016/j.array.2026.100919' },
-  { id:'04', name:"WHAT'S NEXT?", sub1:'OPEN TO ROLES', sub2:'SWE / RESEARCH', href:'#contact' },
+  { id:'01', name:'AYVIAM', sub1:'SOFTWARE & GROWTH', sub2:'RECSYS + GTM', href:'#contact' },
+  { id:'02', name:'CRUKX', sub1:'CO-FOUNDER & COO', sub2:'$25K RAISED', href:'https://crukx.dev', style:{background:'var(--primary)',color:'var(--paper)',borderColor:'var(--primary)'} },
+  { id:'03', name:'PARKQ', sub1:'SDE INTERN', sub2:'GO BACKEND', href:'#contact' },
+  { id:'04', name:'SIXTH SENSE LAB', sub1:'RESEARCH INTERN', sub2:'15X FASTER', href:'#contact' },
+  { id:'05', name:'UiT - NORWAY', sub1:'RESEARCH INTERN', sub2:'PUBLISHED', href:'https://doi.org/10.1016/j.array.2026.100919' },
+  { id:'06', name:'EECS CLUB', sub1:'HEAD', sub2:'9,000+ REGS', href:'#wins' },
+  { id:'07', name:'HANDSHAKE AI', sub1:'AI EVALUATION', sub2:'PASS@K', href:'#wins' },
+  { id:'08', name:"WHAT'S NEXT?", sub1:'OPEN TO ROLES', sub2:'SWE / PRODUCT', href:'#contact' },
 ]
 
 const PROJECTS = [
-  { id:'05', name:'CAMPUSFLOW', sub1:'HACKATHON', sub2:'PODIUM WIN', href:'https://github.com/Ruvaifa', style:{background:'var(--paper)',color:'var(--ink)',borderColor:'var(--paper)'} },
-  { id:'06', name:'PITSTOPAI', sub1:'pgvector', sub2:'SEMANTIC CODE', href:'https://github.com/Ruvaifa' },
-  { id:'07', name:'CODEGUARD', sub1:'AI INFRA', sub2:'VULN SCANNER', href:'https://github.com/Ruvaifa/code-guard-nexus' },
-  { id:'08', name:'LITHOGRAPHY SYSTEMS', sub1:'HARDWARE', sub2:'PYTHON', href:'https://github.com/Ruvaifa/electro-lithography-system' },
+  { id:'09', name:'CAMPUSFLOW', sub1:'HACKATHON', sub2:'PODIUM WIN', href:'https://github.com/Ruvaifa/campusflow', style:{background:'var(--paper)',color:'var(--ink)',borderColor:'var(--paper)'} },
+  { id:'10', name:'PITSTOPAI', sub1:'pgvector + RAG', sub2:'TOP 120 / 3500', href:'https://github.com/Ruvaifa/PitStopAI' },
+  { id:'11', name:'CRUKX LAUNCH', sub1:'PRODUCT HUNT', sub2:'#45 OF 866', href:'https://crukx.dev' },
+  { id:'12', name:'CRESTRL', sub1:'LLM HALLUCINATION', sub2:'RL PAPER', href:'https://github.com/Ruvaifa/crestrl-paper' },
+  { id:'13', name:'CODEGUARD', sub1:'AI INFRA', sub2:'VULN SCANNER', href:'https://github.com/Ruvaifa/code-guard-nexus' },
+  { id:'14', name:'COLLEGEMAP BOT', sub1:'WHATSAPP', sub2:'STARTUP', href:'https://github.com/Ruvaifa/collegemap-whatsapp-bot' },
+  { id:'15', name:'RUL BENCHMARK', sub1:'PYTORCH', sub2:'R² = 0.87', href:'https://github.com/Ruvaifa/rul_paper' },
+  { id:'16', name:'SIM SIMULATOR', sub1:'FOURIER OPTICS', sub2:'SUPER-RES', href:'https://github.com/Ruvaifa/sim-image-simulation' },
 ]
+
+// Two audiences, one site. ?for=product opens the product lens directly.
+const LENS = {
+  tech: {
+    label: 'ENGINEERING',
+    bio: [
+      ['Software engineer across backend, applied AI and embedded systems.', "Built ParkQ's real-time backend solo in Go —", '2,000 concurrent users, sub-100 ms p95 chat latency.'],
+      ['Co-founded Crukx, an AI inference-efficiency platform:', '62% lower memory, 2.4x throughput, verified equivalence.', 'Architected a 3-phase recommendation engine at Ayviam.'],
+    ],
+    chips: ['Python','Go','TypeScript','PostgreSQL','LLM / RAG','PyTorch','Docker / AWS'],
+    cv: '/resume/Ruvaifa_CV_SDE.pdf',
+    openTo: 'Backend / AI-ML / systems internships where the codebase is real, the ownership is high, and the problem is worth losing sleep over.',
+  },
+  product: {
+    label: 'PRODUCT',
+    bio: [
+      ['Product & growth, with an engineering background.', 'Co-founded Crukx: 100+ discovery calls, 3 pivots,', '$25K raised, #45 of 866 on Product Hunt.'],
+      ['At Ayviam I delivered 7 go-to-market strategies,', 'ran the Meta Ads + SEO/GEO plan, and set the KPIs', 'and A/B plan for a new short-video feed.'],
+    ],
+    chips: ['Customer Discovery','Go-to-Market','A/B Testing','KPIs','Roadmapping','SEO / GEO','Meta Ads','SQL'],
+    cv: '/resume/Ruvaifa_CV_Product.pdf',
+    openTo: 'Product / growth / product-ops internships where I talk to users, ship launches, read the numbers — and can still build the thing.',
+  },
+}
 
 const WINS = [
   { place:'2nd Place',   name:'VibeHack 2.0 International Hackathon — Lovable & Devnovate', meta:'3000+ Participants ● 2025' },
   { place:'2nd Runner Up', name:'Ethos Hackathon — IIT Guwahati (CampusFlow)', meta:'2000+ Participants ● 2025' },
   { place:'Top 120',     name:'Atlassian & Williams Racing Hackathon (PitStopAI)', meta:'3500+ Teams ● 2025' },
+  { place:'#45 / 866',   name:'Product Hunt Launch — Crukx', meta:'2026' },
+  { place:'$25K',        name:'Angel Funding Raised — Crukx', meta:'2026' },
+  { place:'7 Critical',  name:'C-DAC BOSS GNU/Linux 11 Bug Bounty — vulnerabilities reported', meta:'2026' },
+  { place:'Head',        name:'EECS Club, IISER Bhopal — ArmaCode & IBM Qiskit Fall Fest', meta:'9000+ Registrations ● 2025–26' },
+  { place:'Mentor',      name:'BeingIITian on YouTube', meta:'26,000+ Students ● 2024–25' },
   { place:'Finalist',    name:'Manthan Hackathon — MANIT Bhopal', meta:'2026' },
   { place:'Scholarship', name:'Research Merit Scholarship — UiT, The Arctic University of Norway', meta:'2026' },
 ]
@@ -33,11 +70,11 @@ const BADGES = [
   { emoji:'💻', label:'BACKEND SYSTEMS', dx:-500, dy:-130, rot:-10 },
   { emoji:'✨', label:'AI RELIABILITY',  dx:520,  dy:-180, rot:8  },
   { emoji:'⚡', label:'LLM AGENTS',     dx:-530, dy:70,   rot:-6 },
-  { emoji:'🐍', label:'FASTAPI',        dx:570,  dy:30,   rot:10 },
+  { emoji:'🧭', label:'PRODUCT SENSE',  dx:570,  dy:30,   rot:10 },
   { emoji:'🐹', label:'GO / GOLANG',    dx:-480, dy:190,  rot:5  },
   { emoji:'📊', label:'APPLIED ML',     dx:540,  dy:220,  rot:-7 },
   { emoji:'🚢', label:'SHIPPING FAST',  dx:-220, dy:-260, rot:-3 },
-  { emoji:'🐳', label:'DOCKER',         dx:220,  dy:295,  rot:4  },
+  { emoji:'📈', label:'GO-TO-MARKET',   dx:220,  dy:295,  rot:4  },
 ]
 
 const TERM_DATA = {
@@ -76,14 +113,19 @@ const TERM_DATA = {
     '       i think about that outside of ML too.',
     '',
     '2026 — co-founded Crukx with my friend.',
-    '       we build the reliability layer under LLM systems.',
-    '       28 engineers from NVIDIA and Microsoft use it.',
-    '       we did 100+ customer calls to get there.',
-    '       i was studying for exams during some of them.',
+    '       three pivots: hallucination detection, agent release gates,',
+    '       then model compression that proves it didn\'t break anything.',
+    '       100+ customer calls, $25K raised, #45 on Product Hunt.',
+    '       28 beta testers incl. NVIDIA and Microsoft engineers.',
+    '       i was studying for exams during some of the calls.',
     '2026 — sole backend engineer at ParkQ.',
     '       architected the whole thing in Go from scratch.',
     '       when it breaks at 2am, there\'s no one else to call.',
     '       it has broken at 2am.',
+    '2026 — software & growth intern at Ayviam.',
+    '       designed a recommendation engine for a short-video app,',
+    '       then wrote the go-to-market plan for the studio itself.',
+    '       turns out i like both halves.',
     '',
     '2026 — this page.',
     '       the loop is still open.',
@@ -91,10 +133,11 @@ const TERM_DATA = {
   ],
   building: [
     '—— currently shipping ——',
-    'Crukx — runtime LLM hallucination detection layer. live in production. crukx.dev.',
-    'ParkQ — entire Go backend. routing, real-time messaging, Docker. just me.',
+    'Ayviam — 3-phase recsys for a short-video feed + 7 go-to-market strategies.',
+    'Crukx — model compression + behavioral-equivalence checks. since closed. crukx.dev.',
+    'ParkQ — entire Go backend. location, real-time chat, Docker on AWS. just me.',
     'EECS Club - IISER Bhopal\'s largest technical club',
-    'applying — SWE and AI-ML internships at places building real things.',
+    'applying — SWE, AI-ML and product internships at places building real things.',
   ],
   research: [
     '—— the research ——',
@@ -115,8 +158,10 @@ const TERM_DATA = {
     'linkedin — linkedin.com/in/ruvaifa-mohammad-a5648a300',
     'startup  — crukx.dev',
     'phone    — +91-7985348148',
+    'resume   — ruvaifa.site/resume/Ruvaifa_CV_SDE.pdf',
+    '           ruvaifa.site/resume/Ruvaifa_CV_Product.pdf',
     'location — IISER Bhopal, Madhya Pradesh, India',
-    '           open to Bangalore, remote, or wherever the problem is interesting.',
+    '           open to Bangalore, Noida, remote, or wherever the problem is interesting.',
   ],
   help: [
     'available commands:',
@@ -1102,6 +1147,8 @@ function AudioControl() {
 export default function App() {
   const [loaded, setLoaded] = useState(false)
   const [copyText, setCopyText] = useState('COPY')
+  const [lens, setLens] = useState(() => new URLSearchParams(window.location.search).get('for') === 'product' ? 'product' : 'tech')
+  const L = LENS[lens]
   const loopPathRef  = useRef(null)
   const loopTracerRef = useRef(null)
   const aboutRef     = useRef(null)
@@ -1384,19 +1431,28 @@ export default function App() {
 
             <div className="mt-16 flex flex-wrap items-end justify-between gap-10">
               <div className="h-bio max-w-[620px] font-mono text-[13px] leading-[1.6] text-paper/85 space-y-4">
-                <p>
-                  Co-Founder of Crukx — a reliability layer for LLMs.<br/>
-                  Because "it usually works" isn't good enough<br/>
-                  when real engineers depend on it.
-                </p>
-                <p>
-                  I architected an entire production backend solo at ParkQ.<br/>
-                  Go, routing engines, WebSockets, Docker.<br/>
-                  It's a lot for one person. I didn't ask permission.
-                </p>
+                <div>
+                  <div role="group" aria-label="View portfolio as" className="inline-flex items-stretch border border-paper/40 font-mono text-[12px] tracking-[0.18em] uppercase">
+                    <span className="flex items-center gap-2 px-4 text-paper/60 border-r border-paper/40">
+                      <span className="text-signal animate-pulse">●</span>VIEW AS
+                    </span>
+                    {Object.entries(LENS).map(([k, v]) => (
+                      <button key={k} type="button" data-hover aria-pressed={lens === k} onClick={() => setLens(k)}
+                        className={`px-5 py-3 transition-colors ${lens === k ? 'bg-primary text-paper' : 'text-paper/80 hover:bg-paper/10 hover:text-paper'}`}>
+                        {v.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-2 font-mono text-[11px] text-paper/45">// hiring for engineering or product? switch — the résumé switches too.</div>
+                </div>
+                {L.bio.map((lines, i) => (
+                  <p key={lens + i}>
+                    {lines.map((l, j) => <span key={j}>{l}{j < lines.length - 1 && <br/>}</span>)}
+                  </p>
+                ))}
                 <p>
                   I'm from Lucknow. I'm doing a BS in EECS at IISER Bhopal.<br/>
-                  I have a published paper, three hackathon wins,<br/>
+                  I have a published paper, multiple hackathon podiums,<br/>
                   and I still can't explain any of it.
                 </p>
                 <p>
@@ -1405,11 +1461,12 @@ export default function App() {
                 </p>
                 
                 <div className="flex flex-wrap gap-2 font-mono text-[10px] tracking-[0.14em] uppercase text-paper/60 pt-2">
-                  {['Python','Go','LLM Agents','FastAPI','PostgreSQL','PyTorch'].map(s=>(
+                  {L.chips.map(s=>(
                     <span key={s} className="border border-paper/20 px-2 py-1">{s}</span>
                   ))}
                 </div>
                 <div className="flex items-center gap-3 pt-4 flex-wrap">
+                  <a href={L.cv} target="_blank" rel="noreferrer" data-hover className="font-mono text-[11px] tracking-[0.14em] uppercase border border-primary bg-primary text-paper hover:bg-transparent px-4 py-2 transition-colors">Résumé ↓</a>
                   <a href="mailto:ruvaifa99@gmail.com" data-hover className="font-mono text-[11px] tracking-[0.14em] uppercase border border-paper/30 hover:border-paper px-4 py-2 transition-colors">Email</a>
                   <a href="https://github.com/Ruvaifa" target="_blank" rel="noreferrer" data-hover className="font-mono text-[11px] tracking-[0.14em] uppercase border border-paper/30 hover:border-paper px-4 py-2 transition-colors">GitHub</a>
                   <a href="https://www.linkedin.com/in/ruvaifa-mohammad-a5648a300" target="_blank" rel="noreferrer" data-hover className="font-mono text-[11px] tracking-[0.14em] uppercase border border-paper/30 hover:border-paper px-4 py-2 transition-colors">LinkedIn</a>
@@ -1498,16 +1555,19 @@ export default function App() {
                             I'm Mohammad Ruvaifa — an undergrad at IISER Bhopal who apparently didn't get the memo that you're supposed to graduate before building companies.
                           </p>
                           <p className="nb-reveal font-mono text-[clamp(13px,1.1vw,15px)] leading-[1.6] text-ink/75">
-                            I co-founded Crukx, a B2B AI infrastructure startup that detects and corrects LLM hallucinations at inference time. We have 28 engineers from NVIDIA and Microsoft running it in production. I did 100+ customer calls while preparing for exams. I don't recommend doing both simultaneously, but I'd do it again.
+                            I co-founded Crukx, a B2B AI infrastructure startup, as COO. We ran 100+ customer discovery calls, pivoted three times — LLM hallucination detection, a release gate for AI agents, then model compression with verified behavioral equivalence (62% less memory, 2.4x throughput) — raised $25K in angel funding, ranked #45 of 866 on Product Hunt, and onboarded 28 beta testers including NVIDIA and Microsoft engineers. We've since closed it. I did a lot of those calls while preparing for exams. I don't recommend it, but I'd do it again.
                           </p>
                           <p className="nb-reveal font-mono text-[clamp(13px,1.1vw,15px)] leading-[1.6] text-ink/75">
-                            Alongside that, I'm the sole backend engineer at ParkQ — I architected the entire Go/PostgreSQL backend from scratch. Routing engine, WebSockets, caching, Docker, all of it. When something breaks at 2am, there's nobody else to call. That's taught me more about systems than any course has.
+                            At ParkQ I was the sole backend engineer — I built the real-time location and chat backend in Go and PostgreSQL from scratch. 2,000 concurrent users in load tests, 10K+ location writes per second, zero lost updates, Docker on AWS. When something breaks at 2am, there's nobody else to call. That taught me more about systems than any course has.
+                          </p>
+                          <p className="nb-reveal font-mono text-[clamp(13px,1.1vw,15px)] leading-[1.6] text-ink/75">
+                            Most recently, at Ayviam, I worked both sides of the table: architecting a 3-phase recommendation engine for a new short-video platform (and the KPIs and A/B plan to measure it), then handing the studio's CTOs 7 go-to-market strategies, a Meta Ads plan and an SEO/GEO playbook. I like building the thing, and I like figuring out who it's for.
                           </p>
                           <p className="nb-reveal font-mono text-[clamp(13px,1.1vw,15px)] leading-[1.6] text-ink/75">
                             I also did a research internship at UiT, The Arctic University of Norway, published a paper in Elsevier's ARRAY Journal (R²=0.87, if you care about that sort of thing), and won a merit scholarship. The core finding was that boring, careful data preprocessing beats flashy architecture every time. I think about that outside of ML too.
                           </p>
                           <p className="nb-reveal font-mono text-[clamp(13px,1.1vw,15px)] leading-[1.6] text-ink/75">
-                            At IISER-B's Sixth Sense Lab, I wrote control software for an indigenous electro-lithography system — micron-scale chip patterning, SMU feedback loops, the works. It was the first time I wrote code that touched physical matter. That felt different.
+                            At IISER-B's Sixth Sense Lab, I wrote control software for an indigenous electro-lithography system — micron-scale chip patterning, SMU feedback loops, drivers written from raw serial bytecode, and a protocol fix that made patterning 15x faster. It was the first time I wrote code that touched physical matter. That felt different.
                           </p>
                           <p className="nb-reveal font-mono text-[clamp(13px,1.1vw,15px)] leading-[1.6] text-ink/75">
                             I run the EECS Club at IISER Bhopal and have mentored 26,000+ students on YouTube via BeingIITian with friends. I'm not sure when I sleep. I've been asked.
@@ -1549,11 +1609,11 @@ export default function App() {
             {/* Experience Row */}
             <div className="works-head flex flex-wrap items-end justify-between gap-6 mb-6">
               <div className="section-label"><span className="mono-dot text-primary">●</span>EXPERIENCE</div>
-              <div className="section-label"><span>02 ROLE SITES</span></div>
+              <div className="section-label"><span>08 ROLES</span></div>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-paper/10 border border-paper/10 mb-16">
               {EXPERIENCE.map(p=>(
-                <a key={p.id} href={p.href} target={p.href!=='#'?'_blank':undefined} rel="noreferrer"
+                <a key={p.id} href={p.href} target={p.href.startsWith('http')?'_blank':undefined} rel="noreferrer"
                   className="tile group" style={p.style||{}} data-hover>
                   <span className="tile-idx">{p.id}</span>
                   <span className="tile-title text-[clamp(22px,2.5vw,42px)] leading-none">{p.name}</span>
@@ -1565,11 +1625,11 @@ export default function App() {
             {/* Projects Row */}
             <div className="works-head flex flex-wrap items-end justify-between gap-6 mb-6">
               <div className="section-label"><span className="mono-dot text-primary">●</span>PROJECTS & HACKATHONS</div>
-              <div className="section-label"><span>04 SHIPPED</span></div>
+              <div className="section-label"><span>08 SHIPPED</span></div>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-paper/10 border border-paper/10">
               {PROJECTS.map(p=>(
-                <a key={p.id} href={p.href} target={p.href!=='#'?'_blank':undefined} rel="noreferrer"
+                <a key={p.id} href={p.href} target={p.href.startsWith('http')?'_blank':undefined} rel="noreferrer"
                   className="tile group" style={p.style||{}} data-hover>
                   <span className="tile-idx">{p.id}</span>
                   <span className="tile-title text-[clamp(22px,2.5vw,42px)] leading-none">{p.name}</span>
@@ -1732,6 +1792,16 @@ export default function App() {
                           X (Twitter) ↗
                         </a>
                       </li>
+                      <li>
+                        <a href="/resume/Ruvaifa_CV_SDE.pdf" target="_blank" rel="noreferrer" data-hover className="hover:text-primary">
+                          Résumé · SWE ↗
+                        </a>
+                      </li>
+                      <li>
+                        <a href="/resume/Ruvaifa_CV_Product.pdf" target="_blank" rel="noreferrer" data-hover className="hover:text-primary">
+                          Résumé · Product ↗
+                        </a>
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -1739,7 +1809,7 @@ export default function App() {
                 <div>
                   <div className="section-label text-ink/55 mb-2">Currently open to</div>
                   <p className="font-mono text-[13px] leading-relaxed text-ink/85">
-                    ● Backend / AI-ML internships where the codebase is real, the ownership is high, and the problem is worth losing sleep over.
+                    ● {L.openTo}
                   </p>
                 </div>
                 <div className="border-t border-ink/10 pt-4">
@@ -1754,7 +1824,7 @@ export default function App() {
           <footer className="border-t border-ink/10 py-8 gutter flex flex-col sm:flex-row justify-between items-center bg-paper text-ink">
             <div className="font-mono text-[9px] tracking-[0.08em] text-muted">© 2026 MOHAMMAD RUVAIFA</div>
             <div className="font-mono text-[9px] tracking-[0.08em] text-muted mt-2 sm:mt-0 uppercase flex flex-col sm:flex-row sm:items-center gap-1.5 text-center sm:text-right">
-              <span>IISER Bhopal ● crukx.dev ● github.com/Ruvaifa</span>
+              <span>IISER Bhopal ● ruvaifa.site ● github.com/Ruvaifa</span>
               <span className="opacity-60 sm:before:content-['●'] sm:before:mr-1.5 normal-case">Inspiration: <a href="https://matthewnpark.com/" target="_blank" rel="noreferrer" data-hover className="underline hover:text-primary transition-colors">matthewnpark.com</a></span>
             </div>
           </footer>
